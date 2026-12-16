@@ -262,8 +262,14 @@
             }
 
             .companies {
-                grid-template-columns: repeat(4, 70px);
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
                 gap: clamp(8px, 2.5vw, 12px);
+            }
+
+            .company {
+                flex: 0 0 70px;
             }
 
             .contact-links {
