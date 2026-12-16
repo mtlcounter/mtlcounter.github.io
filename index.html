@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Matt Counter | Product Person</title>
+    <title>Matt Counter</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👋🏼</text></svg>">
 
@@ -140,13 +140,20 @@
         }
 
         .bio {
-            font-weight: 300;
+            font-weight: 400;
             font-size: 1rem;
             color: var(--text-secondary);
-            margin-bottom: 36px;
+            margin-bottom: 28px;
             max-width: 620px;
             margin-left: auto;
             margin-right: auto;
+        }
+
+        .companies-heading {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-tertiary);
+            margin-bottom: 18px;
         }
 
         .companies {
@@ -206,7 +213,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-weight: 300;
+            font-weight: 400;
             font-size: 1rem;
             color: var(--text-secondary);
             text-decoration: none;
@@ -279,9 +286,14 @@ mixpanel.init("90ede36294e6b5ddf54e55c0cae7fc26", {track_pageview: true});
         <img src="images/headshot.jpg" alt="Matt Counter" class="headshot">
         <h1>Matt Counter</h1>
         
-        <p class="bio">I've worked with some of Australia's biggest brands, delivering digital solutions that solve <em>real</em> customer problems to help them better serve millions of Australians.</p>
+        <p class="tagline">Product Manager · Product Owner</p>
+        <p class="bio">I've spent the better part of 15 years working in digital product and delivery, across a mix of established businesses, startups and everything in between. I've worked with some great people, tackled interesting problems and had the opportunity to work across a diverse range of industries.</p>
         
+        <p class="companies-heading">A few places I've worked along the way</p>
         <div class="companies">
+            <div class="company">
+                <img src="images/coatesgroup.png" alt="Coates" class="company-logo">
+            </div>
             <div class="company">
                 <img src="images/uber_logo.png" alt="Uber" class="company-logo">
             </div>
@@ -303,7 +315,7 @@ mixpanel.init("90ede36294e6b5ddf54e55c0cae7fc26", {track_pageview: true});
         </div>
 
         <div class="cta">
-            <p class="contact-prompt">Want to chat? Get in touch</p>
+            <p class="contact-prompt">Get in touch</p>
             <div class="contact-links">
                 <a href="https://www.linkedin.com/in/mattcounter/" target="_blank" id="linkedin-link">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none">
@@ -323,20 +335,9 @@ mixpanel.init("90ede36294e6b5ddf54e55c0cae7fc26", {track_pageview: true});
     </div>
 
     <script>
-        // Page load time tracking
-        let pageLoadTime = Date.now();
-        
-        // Helper function to detect browser
-        function getBrowserInfo() {
-            const userAgent = navigator.userAgent;
-            if (userAgent.includes('Firefox')) return 'Firefox';
-            if (userAgent.includes('Chrome')) return 'Chrome';
-            if (userAgent.includes('Safari')) return 'Safari';
-            if (userAgent.includes('Edge')) return 'Edge';
-            if (userAgent.includes('MSIE') || userAgent.includes('Trident/')) return 'Internet Explorer';
-            return 'Other';
-        }
-        
+        // Mixpanel is configured above with automatic page-view tracking.
+        // This keeps page visits and referral information without collecting
+        // additional browser, device, interaction or scroll-depth data.
         function handleEmailClick(e) {
             e.preventDefault();
             const user = "web-hello";
@@ -344,118 +345,19 @@ mixpanel.init("90ede36294e6b5ddf54e55c0cae7fc26", {track_pageview: true});
             const domain = "mattcounter";
             const dot = ".";
             const tld = "com";
-            const emailAddress = user + at + domain + dot + tld;
-            window.location.href = 'mailto:' + emailAddress;
-            
-            // Track email click event in Mixpanel
-            if (typeof mixpanel !== 'undefined') {
-                mixpanel.track("Email Link Clicked");
-            }
+            window.location.href = 'mailto:' + user + at + domain + dot + tld;
         }
 
-        // Initialize tracking
         document.addEventListener('DOMContentLoaded', function() {
-            // Get user's timezone for rough location estimation
-            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-            
-            // Track page view with enhanced data
-            mixpanel.track("Page View", {
-                "page": window.location.pathname,
-                "url": window.location.href,
-                "title": document.title,
-                "referrer": document.referrer,
-                "timezone": timezone,
-                "language": navigator.language,
-                "viewport_width": window.innerWidth,
-                "viewport_height": window.innerHeight
-            });
-            
-            // Set more user properties
-            mixpanel.register({
-                "device_type": /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop",
-                "browser": getBrowserInfo(),
-                "landing_time": new Date().toISOString()
-            });
-            
-            // Dark Mode Toggle
             const darkModeToggle = document.querySelector('.dark-mode-toggle');
             const body = document.body;
 
-            // Default to dark mode
+            // Default to dark mode.
             body.classList.add('dark-mode');
 
             darkModeToggle.addEventListener('click', () => {
                 body.classList.toggle('dark-mode');
                 body.classList.toggle('light-mode');
-
-                // Save preference
-                if (body.classList.contains('dark-mode')) {
-                    localStorage.setItem('dark-mode', 'enabled');
-                    
-                    // Track dark mode toggle in Mixpanel
-                    if (typeof mixpanel !== 'undefined') {
-                        mixpanel.track("Theme Changed", {"theme": "dark"});
-                    }
-                } else {
-                    localStorage.setItem('dark-mode', 'disabled');
-                    
-                    // Track light mode toggle in Mixpanel
-                    if (typeof mixpanel !== 'undefined') {
-                        mixpanel.track("Theme Changed", {"theme": "light"});
-                    }
-                }
-            });
-            
-            // Track LinkedIn link clicks
-            document.getElementById('linkedin-link').addEventListener('click', function() {
-                if (typeof mixpanel !== 'undefined') {
-                    mixpanel.track("LinkedIn Link Clicked");
-                }
-            });
-            
-            // Track company logo interactions
-            document.querySelectorAll('.company-logo').forEach(logo => {
-                logo.addEventListener('click', function() {
-                    const companyName = this.alt;
-                    mixpanel.track("Company Logo Clicked", {
-                        "company": companyName
-                    });
-                });
-                
-                // Track hover interactions
-                logo.addEventListener('mouseenter', function() {
-                    const companyName = this.alt;
-                    mixpanel.track("Company Logo Hover", {
-                        "company": companyName
-                    });
-                });
-            });
-        });
-        
-        // Track scroll depth
-        let maxScroll = 0;
-        
-        window.addEventListener('scroll', function() {
-            const scrollPercentage = Math.round((window.scrollY + window.innerHeight) / document.body.scrollHeight * 100);
-            
-            if (scrollPercentage > maxScroll) {
-                maxScroll = scrollPercentage;
-                
-                // Only track at certain thresholds to avoid too many events
-                if (maxScroll === 25 || maxScroll === 50 || maxScroll === 75 || maxScroll === 100) {
-                    mixpanel.track("Scroll Depth", {
-                        "depth_percentage": maxScroll
-                    });
-                }
-            }
-        });
-        
-        // Track time on page
-        window.addEventListener('beforeunload', function() {
-            const timeSpent = Math.round((Date.now() - pageLoadTime) / 1000);
-            
-            mixpanel.track("Page Exit", {
-                "time_spent_seconds": timeSpent
             });
         });
     </script>
